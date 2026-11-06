@@ -1,0 +1,77 @@
+# OS files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor and IDE
+
+.idea/
+*.swp
+*.swo
+*.tmp
+*.temp
+
+# Logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.venv_gleba_arca/
+.venv_gleba_aireader/
+.venv_gleba_sapcomm/
+.venv_gleba_fb60_api/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+.turbo/
+
+# General binaries and generated documents
+*.exe
+*.dll
+*.so
+*.dylib
+*.bin
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.pdf
+*.docx
+*.xlsx
+*.pptx
+*.jpeg
+*.png
+*.ndjson
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Git metadata from nested tools or exports
+.git/
+
+# Folders
+/MUESTRA DE FC/*
+/CODIGO/AI_INVOICE_READER/tasks/*
+
+# Archivos puntuales
+/CODIGO/AI_INVOICE_READER/utils/fb_cases/fb_cases.json
+/CODIGO/AI_INVOICE_READER/utils/fb_cases/fb_cases.md
+/CODIGO/AI_INVOICE_READER/utils/fb_cases/pendientes.md

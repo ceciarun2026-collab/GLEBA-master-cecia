@@ -1,0 +1,47 @@
+# Git metadata
+.git*
+
+# Editor settings
+.vscode
+.vscode/
+vscode/
+
+# Local environment
+.env
+.venv
+env/
+venv/
+ENV/
+local.settings.json
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.python_packages/
+build/
+dist/
+*.egg-info/
+
+# Azure Functions local artifacts
+bin/
+obj/
+appsettings.json
+
+# Azurite local artifacts
+__azurite_db*__.json
+__blobstorage__
+__queuestorage__
+
+# Tests
+test
+test/
+
+# Documentation
+README*
+docs/
+
+# Temporales
+tmp/
