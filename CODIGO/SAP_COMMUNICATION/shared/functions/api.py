@@ -7,9 +7,14 @@ from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 from pydantic import BaseModel, Field, field_validator
-
+from shared.functions.importaciones_api import router as importaciones_router
 from shared.client_creation import ApiClients, create_api_clients
 from shared.basic_auth import build_basic_auth_dependency
+from fastapi import FastAPI
+from shared.functions.importaciones_api import router as importaciones_router
+
+fastapi_app = FastAPI()
+fastapi_app.include_router(importaciones_router)
 
 logging.getLogger("azure").setLevel(logging.WARNING)
 logging.getLogger("azure.core").setLevel(logging.WARNING)
@@ -17,6 +22,7 @@ logging.getLogger("azure.identity").setLevel(logging.WARNING)
 logging.getLogger("azure.keyvault").setLevel(logging.WARNING)
 
 fastapi_app = FastAPI()
+fastapi_app.include_router(importaciones_router, prefix="/v1")
 
 
 def _require_basic_auth(request: Request) -> None:
