@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 import secrets
 from typing import Annotated, Literal
@@ -138,10 +139,17 @@ def create_execution(
     else:
         event_type = "productCodeId"
 
-    execution_id = enqueue_scraper_request(
-        event_type=event_type,
-        request_data=request.model_dump(mode="json"),
-    )
+    try:
+        execution_id = enqueue_scraper_request(
+            event_type=event_type,
+            request_data=request.model_dump(mode="json"),
+        )
+    except Exception as exc:
+        logging.exception("No se pudo encolar la solicitud del scraper.")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="No se pudo encolar la solicitud.",
+        ) from exc
 
     return {
         "execution_id": execution_id,

@@ -36,14 +36,27 @@ def create_driver(headless=True, download_dir=None):
     options.add_argument("--remote-debugging-port=9222")
     options.add_argument("--window-size=1920,1080")
 
-    # En contenedores Linux fijamos la ruta de Chrome; en Windows dejamos que Selenium
-    # use la instalacion local del navegador.
+    # En Linux, usar Chromium y su driver instalados en el contenedor.
+    # En Windows, usar Chrome local y descargar el driver correspondiente.
     if platform.system() == "Linux":
-        chrome_binary = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
-        if chrome_binary:
-            options.binary_location = chrome_binary
+        chrome_binary = (
+            shutil.which("chromium")
+            or shutil.which("chromium-browser")
+            or shutil.which("google-chrome")
+            or shutil.which("google-chrome-stable")
+        )
+        if not chrome_binary:
+            raise RuntimeError("No se encontró Chromium ni Chrome en el contenedor.")
+        options.binary_location = chrome_binary
 
-    service = Service(ChromeDriverManager().install())
+    chromedriver_binary = shutil.which("chromedriver")
+    if platform.system() == "Linux" and chromedriver_binary:
+        service = Service(chromedriver_binary)
+    else:
+        service = Service(ChromeDriverManager().install())
+
     driver = webdriver.Chrome(service=service, options=options)
+    # Si un sitio se cuelga, cortar a los N segundos en vez de esperar sin límite.
+    driver.set_page_load_timeout(int(os.getenv("PAGE_LOAD_TIMEOUT", "90")))
     logger.info("Navegador iniciado (%s).", "headless" if headless else "visual")
     return driver

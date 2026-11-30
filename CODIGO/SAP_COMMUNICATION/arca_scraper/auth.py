@@ -26,7 +26,8 @@ def _read_error_message(driver):
 
 
 def login(driver, user, password):
-    wait = WebDriverWait(driver, 10)
+    # ARCA a veces tarda: se da margen amplio a cada paso del login.
+    wait = WebDriverWait(driver, 40)
     driver.get(LOGIN_URL)
 
     try:
@@ -56,7 +57,7 @@ def login(driver, user, password):
     try:
         error_text = WebDriverWait(
             driver,
-            3,
+            5,
             ignored_exceptions=(StaleElementReferenceException,),
         ).until(lambda current_driver: _read_error_message(current_driver) or False)
         if "Clave o usuario incorrecto" in error_text:
